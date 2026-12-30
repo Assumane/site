@@ -1,0 +1,312 @@
+{
+  "name": "CabinWorkOrder",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "string",
+      "description": "N\u00famero da OM (OM-CB-2026-0001)"
+    },
+    "cabin_id": {
+      "type": "string",
+      "description": "ID da cabine"
+    },
+    "cabin_name": {
+      "type": "string",
+      "description": "Nome da cabine (snapshot)"
+    },
+    "cabin_code": {
+      "type": "string",
+      "description": "C\u00f3digo da cabine (snapshot)"
+    },
+    "component_id": {
+      "type": "string",
+      "description": "ID do componente"
+    },
+    "component_name": {
+      "type": "string",
+      "description": "Nome do componente (snapshot)"
+    },
+    "maintenance_id": {
+      "type": "string",
+      "description": "ID da manuten\u00e7\u00e3o agendada que originou a OM"
+    },
+    "problem_description": {
+      "type": "string",
+      "description": "Problema identificado"
+    },
+    "opened_at": {
+      "type": "string",
+      "description": "Data/hora de abertura (ISO)"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "baixa",
+        "media",
+        "alta",
+        "critica"
+      ],
+      "default": "media",
+      "description": "Prioridade"
+    },
+    "responsible_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico respons\u00e1vel"
+    },
+    "responsible_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico respons\u00e1vel"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aberta",
+        "atribuida",
+        "em_diagnostico",
+        "em_reparacao",
+        "aguardando_peca",
+        "pausada",
+        "em_validacao",
+        "concluida",
+        "cancelada"
+      ],
+      "default": "aberta",
+      "description": "Estado da OM"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Prazo"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o da interven\u00e7\u00e3o"
+    },
+    "checklist": {
+      "type": "string",
+      "description": "JSON com checklist [{item, status: ok/falha/na}]"
+    },
+    "photos_before": {
+      "type": "string",
+      "description": "JSON com fotos antes [{url, name}]"
+    },
+    "photos_after": {
+      "type": "string",
+      "description": "JSON com fotos depois [{url, name}]"
+    },
+    "parts_used": {
+      "type": "string",
+      "description": "JSON com pe\u00e7as utilizadas [{part_id, name, code, quantity, unit_cost}]"
+    },
+    "total_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Custo total (MZN)"
+    },
+    "intervention_time_minutes": {
+      "type": "number",
+      "default": 0,
+      "description": "Tempo de interven\u00e7\u00e3o (min)"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    },
+    "completed_at": {
+      "type": "string",
+      "description": "Data/hora de conclus\u00e3o (ISO)"
+    },
+    "validated_by": {
+      "type": "string",
+      "description": "Validado por"
+    },
+    "validated_at": {
+      "type": "string",
+      "description": "Data de valida\u00e7\u00e3o (ISO)"
+    },
+    "transfer_status": {
+      "type": "string",
+      "enum": [
+        "nenhuma",
+        "pendente",
+        "aceita",
+        "recusada"
+      ],
+      "default": "nenhuma",
+      "description": "Estado da transfer\u00eancia pendente"
+    },
+    "pending_technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico pendente (aguardando aceita\u00e7\u00e3o)"
+    },
+    "pending_technician_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico pendente"
+    },
+    "last_activity_date": {
+      "type": "string",
+      "description": "Data da \u00faltima actividade na OM (ISO)"
+    },
+    "accepted_at": {
+      "type": "string",
+      "description": "Data de aceita\u00e7\u00e3o pelo t\u00e9cnico actual (ISO)"
+    },
+    "transfer_count": {
+      "type": "number",
+      "default": 0,
+      "description": "N\u00ba total de transfer\u00eancias"
+    },
+    "finalization_summary": {
+      "type": "string",
+      "description": "JSON com resumo da finaliza\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "order_number",
+    "cabin_id",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "tecnico"
+              }
+            }
+          ]
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.region": "GERAL"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "tecnico"
+              }
+            }
+          ]
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

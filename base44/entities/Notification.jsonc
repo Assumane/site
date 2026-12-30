@@ -1,0 +1,85 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID do utilizador destinat\u00e1rio"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Nome do utilizador"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "task_assigned",
+        "deadline_change",
+        "task_due_soon",
+        "task_overdue",
+        "meeting_invite",
+        "meeting_starting",
+        "meeting_changed",
+        "meeting_cancelled",
+        "stock_alert",
+        "purchase_request",
+        "system"
+      ],
+      "description": "Tipo de notifica\u00e7\u00e3o"
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo"
+    },
+    "message": {
+      "type": "string",
+      "description": "Mensagem"
+    },
+    "link": {
+      "type": "string",
+      "description": "Rota para navegar ao clicar"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false,
+      "description": "Lida"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high"
+      ],
+      "default": "normal",
+      "description": "Prioridade"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Tipo de entidade relacionada"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID da entidade relacionada"
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "title"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "data.user_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

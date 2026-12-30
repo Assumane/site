@@ -1,0 +1,259 @@
+{
+  "name": "DailyReport",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do relat\u00f3rio"
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Regi\u00e3o"
+    },
+    "entrada_granel": {
+      "type": "number",
+      "default": 0
+    },
+    "entrada_contentor": {
+      "type": "number",
+      "default": 0
+    },
+    "entrada_combustivel": {
+      "type": "number",
+      "default": 0
+    },
+    "entrada_handhelds": {
+      "type": "number",
+      "default": 0
+    },
+    "entrada_redes_nuctech": {
+      "type": "number",
+      "default": 0
+    },
+    "entrada_pontas_moveis": {
+      "type": "number",
+      "default": 0
+    },
+    "entrada_pontas_carregamento": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_granel": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_contentor": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_combustivel": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_handhelds": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_redes_nt": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_pontas_moveis": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_pontas_fixas": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_pontas_carregamento": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_granel": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_contentor": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_combustivel": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_handhelds": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_redes_nt": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_redes_jt": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_pontas_moveis": {
+      "type": "number",
+      "default": 0
+    },
+    "saida_pontas_carregamento": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_sala_granel_nt": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_sala_contentor_nt": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_sala_combustivel_nt": {
+      "type": "number",
+      "default": 0
+    },
+    "reparado_sala_combustivel_bons": {
+      "type": "number",
+      "default": 0
+    },
+    "stock_anterior_granel": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock anterior Granel"
+    },
+    "stock_anterior_contentor": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock anterior Contentor"
+    },
+    "stock_anterior_combustivel": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock anterior Combust\u00edvel"
+    },
+    "stock_concertar_granel": {
+      "type": "number",
+      "default": 0,
+      "description": "Calculado automaticamente"
+    },
+    "stock_concertar_combustivel": {
+      "type": "number",
+      "default": 0,
+      "description": "Calculado automaticamente"
+    },
+    "stock_concertar_contentor": {
+      "type": "number",
+      "default": 0,
+      "description": "Calculado automaticamente"
+    },
+    "backlog_combustivel": {
+      "type": "number",
+      "default": 0
+    },
+    "backlog_contentor": {
+      "type": "number",
+      "default": 0
+    },
+    "backlog_granel": {
+      "type": "number",
+      "default": 0
+    },
+    "combustivel_jt": {
+      "type": "number",
+      "default": 0
+    },
+    "discricao_varias": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o das v\u00e1rias"
+    },
+    "handhelds_count": {
+      "type": "number",
+      "default": 0
+    },
+    "handhelds_falta_lcd": {
+      "type": "number",
+      "default": 0
+    },
+    "redes_nt_count": {
+      "type": "number",
+      "default": 0
+    },
+    "redes_nt_danificadas": {
+      "type": "number",
+      "default": 0
+    },
+    "firmware_granel": {
+      "type": "number",
+      "default": 0
+    },
+    "firmware_contentor": {
+      "type": "number",
+      "default": 0
+    },
+    "firmware_combustivel": {
+      "type": "number",
+      "default": 0
+    },
+    "aspectos_positivos": {
+      "type": "string"
+    },
+    "aspectos_negativos": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "location"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.location": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.location": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.location": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

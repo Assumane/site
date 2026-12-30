@@ -1,0 +1,86 @@
+<mjml>
+  <mj-head>
+    <mj-title>Código de autenticação - SIGMA-MECTS</mj-title>
+    <mj-preview>O seu código de autenticação para acesso ao SIGMA</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Arial, Helvetica, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-text color="#2b395a" font-size="15px" line-height="1.6" padding="0" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f9fafb">
+
+    <!-- Header -->
+    <mj-section background-color="#51689a" padding="28px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6996fba6fde677717ea5bea4/611ef03f8_MECTS1.jpg"
+                   alt="SIGMA" width="56px" align="center" padding="0" href="https://sigma-mectssa.com" />
+        <mj-text color="#ffffff" font-size="18px" font-weight="bold" align="center" padding-top="10px">
+          SIGMA-MECTS, SA
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Headline -->
+    <mj-section padding="36px 36px 8px">
+      <mj-column>
+        <mj-text font-size="24px" font-weight="bold" color="#2b395a">
+          Código de autenticação
+        </mj-text>
+        <mj-text color="#2b395a" padding-top="12px">
+          Olá, {{user_name}},
+        </mj-text>
+        <mj-text color="#2b395a" padding-top="8px">
+          Foi solicitado um código de autenticação para acesso ao sistema SIGMA.
+        </mj-text>
+        <mj-text color="#2b395a" padding-top="16px" font-weight="bold">
+          O seu código de segurança é:
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Code -->
+    <mj-section padding="8px 36px 8px">
+      <mj-column>
+        <mj-text align="center" font-size="44px" font-weight="bold"
+                 color="#51689a" letter-spacing="10px" padding="12px 0 8px">
+          {{code}}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Validity -->
+    <mj-section padding="4px 36px 20px">
+      <mj-column>
+        <mj-text color="#65758b" align="center" font-size="14px">
+          Este código é válido por {{expiry_minutes}} minutos (180 segundos) e deve ser utilizado apenas uma vez.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Security note -->
+    <mj-section padding="20px 36px" background-color="#f0f4f8">
+      <mj-column>
+        <mj-text color="#2b395a" font-size="13px" line-height="1.5">
+          Se não solicitou este código, ignore esta mensagem e contacte o Administrador do sistema.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer -->
+    <mj-section padding="24px 36px" background-color="#2b395a">
+      <mj-column>
+        <mj-text color="#ffffff" font-size="14px" font-weight="bold" align="center">
+          SIGMA-MECTS, SA
+        </mj-text>
+        <mj-text color="#9ca8c0" font-size="12px" align="center" padding-top="4px">
+          SIGMA — Sistema Integrado de Gestão e Manutenção
+        </mj-text>
+        <mj-text color="#9ca8c0" font-size="12px" align="center" padding-top="4px">
+          Inovação digital, Impacto real.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>

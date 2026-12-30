@@ -1,0 +1,98 @@
+{
+  "name": "UserPermission",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID do utilizador"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email do utilizador"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Nome do utilizador"
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "Dashboard",
+        "ExecutiveDashboard",
+        "DailyReports",
+        "Parts",
+        "Equipment",
+        "Technicians",
+        "PreventiveMaintenance",
+        "Logistics",
+        "Supervisors",
+        "SealDatabase",
+        "AlertSettings",
+        "StockComponents",
+        "MonthlyReport",
+        "DataManagement",
+        "Settings",
+        "Users",
+        "CustomizationCenter",
+        "RFQList",
+        "Meetings",
+        "AuditCenter",
+        "AutomationCenter",
+        "SupportCenter",
+        "CommunicationCenter",
+        "CabinManagement",
+        "SealReconciliation",
+        "SecurityCenter",
+        "PerformanceCenter",
+        "KanbanBoard",
+        "ReportsCenter"
+      ],
+      "description": "M\u00f3dulo do sistema"
+    },
+    "access_level": {
+      "type": "string",
+      "enum": [
+        "none",
+        "consult",
+        "edit",
+        "delete"
+      ],
+      "default": "none",
+      "description": "N\u00edvel de acesso"
+    }
+  },
+  "required": [
+    "user_id",
+    "module",
+    "access_level"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

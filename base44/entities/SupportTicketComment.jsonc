@@ -1,0 +1,83 @@
+{
+  "name": "SupportTicketComment",
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "description": "ID do ticket"
+    },
+    "ticket_number": {
+      "type": "string",
+      "description": "N\u00famero do ticket (snapshot)"
+    },
+    "ticket_owner_id": {
+      "type": "string",
+      "description": "ID do dono do ticket (para RLS)"
+    },
+    "author_id": {
+      "type": "string",
+      "description": "ID do autor"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Nome do autor"
+    },
+    "author_role": {
+      "type": "string",
+      "description": "Perfil do autor"
+    },
+    "author_type": {
+      "type": "string",
+      "enum": [
+        "user",
+        "support"
+      ],
+      "description": "Tipo de autor"
+    },
+    "content": {
+      "type": "string",
+      "description": "Conte\u00fado da mensagem"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "author_id",
+    "author_name",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "data.author_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "data.author_id": "{{user.id}}"
+        },
+        {
+          "data.ticket_owner_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "__no_match__"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

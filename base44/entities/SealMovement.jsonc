@@ -1,0 +1,149 @@
+{
+  "name": "SealMovement",
+  "type": "object",
+  "properties": {
+    "seal_id": {
+      "type": "string",
+      "description": "ID do selo"
+    },
+    "seal_number": {
+      "type": "string",
+      "description": "N\u00famero do selo (snapshot)"
+    },
+    "qr_code": {
+      "type": "string",
+      "description": "QR Code do selo (snapshot)"
+    },
+    "movement_type": {
+      "type": "string",
+      "enum": [
+        "entrada",
+        "saida",
+        "transferencia",
+        "confirmacao",
+        "dano",
+        "perda",
+        "furto",
+        "inutilizacao",
+        "destruicao",
+        "reparacao",
+        "reserva",
+        "bloqueio",
+        "desbloqueio"
+      ],
+      "description": "Tipo de movimenta\u00e7\u00e3o"
+    },
+    "from_location": {
+      "type": "string",
+      "description": "Localiza\u00e7\u00e3o anterior"
+    },
+    "to_location": {
+      "type": "string",
+      "description": "Nova localiza\u00e7\u00e3o"
+    },
+    "previous_state": {
+      "type": "string",
+      "description": "Estado anterior do selo"
+    },
+    "new_state": {
+      "type": "string",
+      "description": "Novo estado do selo"
+    },
+    "responsible_id": {
+      "type": "string",
+      "description": "ID do respons\u00e1vel pelo selo"
+    },
+    "responsible_name": {
+      "type": "string",
+      "description": "Nome do respons\u00e1vel"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "ID do utilizador que registou"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Nome do utilizador que registou"
+    },
+    "date": {
+      "type": "string",
+      "description": "Data/hora da movimenta\u00e7\u00e3o (ISO)"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Motivo da movimenta\u00e7\u00e3o"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "seal_id",
+    "seal_number",
+    "movement_type",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.region": "GERAL"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

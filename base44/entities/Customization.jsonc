@@ -1,0 +1,74 @@
+{
+  "name": "Customization",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "label_override",
+        "custom_field",
+        "custom_kpi",
+        "custom_report",
+        "custom_filter",
+        "custom_dashboard"
+      ],
+      "description": "Tipo de personaliza\u00e7\u00e3o"
+    },
+    "module": {
+      "type": "string",
+      "description": "M\u00f3dulo alvo (ex: Equipment, Dashboard, global)"
+    },
+    "key": {
+      "type": "string",
+      "description": "Chave identificadora \u00fanica (ex: menu.equipment, field.garantia_externa)"
+    },
+    "label": {
+      "type": "string",
+      "description": "Texto / label personalizado"
+    },
+    "original_label": {
+      "type": "string",
+      "description": "Texto original para refer\u00eancia"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o da personaliza\u00e7\u00e3o"
+    },
+    "config": {
+      "type": "string",
+      "description": "JSON com configura\u00e7\u00e3o adicional (tipo de campo, op\u00e7\u00f5es, f\u00f3rmula KPI, etc.)"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Ativo ou inativo"
+    }
+  },
+  "required": [
+    "type",
+    "module",
+    "key"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

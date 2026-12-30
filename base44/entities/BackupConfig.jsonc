@@ -1,0 +1,92 @@
+{
+  "name": "BackupConfig",
+  "type": "object",
+  "properties": {
+    "primary_email": {
+      "type": "string",
+      "description": "E-mail principal para receber o backup"
+    },
+    "additional_emails": {
+      "type": "string",
+      "description": "JSON array com e-mails adicionais destinat\u00e1rios"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly"
+      ],
+      "default": "daily",
+      "description": "Frequ\u00eancia do backup autom\u00e1tico"
+    },
+    "backup_time": {
+      "type": "string",
+      "default": "23:59",
+      "description": "Hor\u00e1rio do backup (HH:MM)"
+    },
+    "backup_type": {
+      "type": "string",
+      "enum": [
+        "completo",
+        "parcial"
+      ],
+      "default": "completo",
+      "description": "Tipo de backup"
+    },
+    "include_files": {
+      "type": "boolean",
+      "default": true,
+      "description": "Incluir ficheiros e anexos no backup"
+    },
+    "send_by_email": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enviar backup por e-mail"
+    },
+    "save_copy_server": {
+      "type": "boolean",
+      "default": true,
+      "description": "Guardar c\u00f3pia no servidor"
+    },
+    "sender_email": {
+      "type": "string",
+      "default": "onboarding@resend.dev",
+      "description": "E-mail remetente (dom\u00ednio verificado no Resend)"
+    },
+    "updated_by": {
+      "type": "string",
+      "description": "Utilizador que actualizou a configura\u00e7\u00e3o"
+    },
+    "updated_at": {
+      "type": "string",
+      "description": "Data da \u00faltima actualiza\u00e7\u00e3o (ISO)"
+    }
+  },
+  "required": [
+    "primary_email",
+    "frequency"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

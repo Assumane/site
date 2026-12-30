@@ -1,0 +1,80 @@
+{
+  "name": "AutomationLog",
+  "type": "object",
+  "properties": {
+    "automation_id": {
+      "type": "string",
+      "description": "ID da automa\u00e7\u00e3o"
+    },
+    "automation_name": {
+      "type": "string",
+      "description": "Nome da automa\u00e7\u00e3o (snapshot)"
+    },
+    "trigger_entity": {
+      "type": "string",
+      "description": "Entidade que disparou"
+    },
+    "trigger_event": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do evento"
+    },
+    "actions_executed": {
+      "type": "number",
+      "description": "Ac\u00e7\u00f5es executadas"
+    },
+    "total_actions": {
+      "type": "number",
+      "description": "Total de ac\u00e7\u00f5es"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed"
+      ],
+      "description": "Estado da execu\u00e7\u00e3o"
+    },
+    "error": {
+      "type": "string",
+      "description": "Erro, se houver"
+    },
+    "details": {
+      "type": "string",
+      "description": "Detalhes da execu\u00e7\u00e3o"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Data e hora (ISO)"
+    },
+    "executed_by": {
+      "type": "string",
+      "description": "Executado por"
+    }
+  },
+  "required": [
+    "automation_id",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "__no_match__"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

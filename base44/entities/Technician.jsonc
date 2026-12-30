@@ -1,0 +1,163 @@
+{
+  "name": "Technician",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico"
+    },
+    "training_area": {
+      "type": "string",
+      "description": "\u00c1rea de forma\u00e7\u00e3o (ex: Electr\u00f3nica, Mec\u00e2nica, Inform\u00e1tica...)"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor onde est\u00e1 alojado"
+    },
+    "corporate_email": {
+      "type": "string",
+      "description": "Email corporativo (normalizado: min\u00fasculas, sem espa\u00e7os). Usado para correspond\u00eancia inicial com a conta de utilizador."
+    },
+    "user_id": {
+      "type": "string",
+      "description": "ID persistente da conta de utilizador (User) associada a este t\u00e9cnico. Refer\u00eancia \u00fanica e est\u00e1vel sobrevivendo a re-login e mudan\u00e7as de e-mail."
+    },
+    "phone": {
+      "type": "string",
+      "description": "N\u00famero de telefone"
+    },
+    "supervisor_id": {
+      "type": "string",
+      "description": "ID do chefe/supervisor directo"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "busy",
+        "off_duty"
+      ],
+      "default": "available",
+      "description": "Estado actual"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de admiss\u00e3o"
+    },
+    "id_number": {
+      "type": "string",
+      "description": "N\u00famero de identifica\u00e7\u00e3o / BI"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Foto do t\u00e9cnico"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    },
+    "gps_lat": {
+      "type": "number",
+      "description": "Latitude GPS (actualizada em tempo real)"
+    },
+    "gps_lng": {
+      "type": "number",
+      "description": "Longitude GPS (actualizada em tempo real)"
+    },
+    "gps_updated_at": {
+      "type": "string",
+      "description": "Timestamp da \u00faltima actualiza\u00e7\u00e3o GPS"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            },
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            }
+          ]
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            },
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            }
+          ]
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "data.corporate_email": "{{user.email}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "data.corporate_email": "{{user.email}}"
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            },
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

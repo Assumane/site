@@ -1,0 +1,119 @@
+{
+  "name": "Meeting",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo da reuni\u00e3o"
+    },
+    "host_id": {
+      "type": "string",
+      "description": "ID do utilizador anfitri\u00e3o"
+    },
+    "host_name": {
+      "type": "string",
+      "description": "Nome do anfitri\u00e3o"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "audio",
+        "video"
+      ],
+      "description": "Tipo de reuni\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled",
+      "description": "Estado da reuni\u00e3o"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Hora de in\u00edcio (ISO 8601)"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Hora de t\u00e9rmino (ISO 8601)"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Dura\u00e7\u00e3o em minutos"
+    },
+    "participants": {
+      "type": "string",
+      "description": "JSON com lista de participantes [{id, name, email}]"
+    },
+    "recording_url": {
+      "type": "string",
+      "description": "URL da grava\u00e7\u00e3o (se dispon\u00edvel)"
+    },
+    "room": {
+      "type": "string",
+      "description": "Sala de chat associada"
+    },
+    "jitsi_room": {
+      "type": "string",
+      "description": "Nome \u00fanico da sala Jitsi Meet"
+    },
+    "objective": {
+      "type": "string",
+      "description": "Objectivo da reuni\u00e3o"
+    },
+    "agenda": {
+      "type": "string",
+      "description": "Pauta/pontos a discutir"
+    },
+    "location": {
+      "type": "string",
+      "description": "Local f\u00edsico ou online"
+    },
+    "repetition": {
+      "type": "string",
+      "enum": [
+        "none",
+        "daily",
+        "weekly",
+        "monthly"
+      ],
+      "default": "none",
+      "description": "Repeti\u00e7\u00e3o"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "title",
+    "host_id",
+    "host_name",
+    "type"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.host_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

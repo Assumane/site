@@ -1,0 +1,112 @@
+{
+  "name": "SecurityAlert",
+  "type": "object",
+  "properties": {
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "mass_deletion",
+        "permission_change",
+        "multiple_logins",
+        "off_hours_login",
+        "unusual_location",
+        "failed_logins",
+        "mass_export",
+        "critical_config_change"
+      ],
+      "description": "Tipo de alerta"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "ID do utilizador"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Nome do utilizador"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Perfil do utilizador"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium",
+      "description": "Severidade"
+    },
+    "details": {
+      "type": "string",
+      "description": "Detalhes do alerta"
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "Endere\u00e7o IP"
+    },
+    "city": {
+      "type": "string",
+      "description": "Cidade"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Data e hora (ISO 8601)"
+    },
+    "resolved": {
+      "type": "boolean",
+      "default": false,
+      "description": "Resolvido"
+    },
+    "resolved_by": {
+      "type": "string",
+      "description": "Nome de quem resolveu"
+    },
+    "resolved_at": {
+      "type": "string",
+      "description": "Data de resolu\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "alert_type",
+    "severity"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

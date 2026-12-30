@@ -1,0 +1,151 @@
+{
+  "name": "Proteger Selos e Invent\u00e1rios Finalizados",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "protect_seal_fields_and_inventory",
+      "version": "1.1",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "check_access": {
+          "switch": [
+            {
+              "when": "${ .trigger.data.service_role == true }",
+              "then": "allow",
+              "x-base44": {
+                "title": "Opera\u00e7\u00e3o do sistema (service role)"
+              }
+            },
+            {
+              "when": "${ .trigger.data.entity_name == \"SealInventorySession\" and ((.trigger.data.existing.status // \"\") == \"finalizado\") }",
+              "then": "deny_inventory_finalized",
+              "x-base44": {
+                "title": "Invent\u00e1rio finalizado \u2014 imut\u00e1vel"
+              }
+            },
+            {
+              "when": "${ .trigger.data.entity_name == \"SealInventorySession\" and ((.trigger.data.existing.status // \"\") == \"fechado\") and ((.trigger.data.proposed.status // \"\") | IN(\"aberto\",\"em_contagem\",\"em_revisao\")) }",
+              "then": "deny_inventory_reopen",
+              "x-base44": {
+                "title": "Tentativa de reabrir invent\u00e1rio fechado"
+              }
+            },
+            {
+              "when": "${ .trigger.data.entity_name == \"SealInventorySession\" }",
+              "then": "allow",
+              "x-base44": {
+                "title": "Invent\u00e1rio n\u00e3o finalizado \u2014 permitir"
+              }
+            },
+            {
+              "when": "${ (.trigger.app_user.role // \"\") == \"admin\" }",
+              "then": "allow",
+              "x-base44": {
+                "title": "Administrador (Equipment)"
+              }
+            },
+            {
+              "when": "${ any((.trigger.data.changed_fields // [])[]; . | IN(\"equipment_number\",\"seal_type\",\"supplier\")) }",
+              "then": "deny",
+              "x-base44": {
+                "title": "ID, tipo ou fabricante alterado"
+              }
+            },
+            {
+              "when": "${ any((.trigger.data.changed_fields // [])[]; . | IN(\"model\",\"serial_number\",\"rr\")) }",
+              "then": "deny",
+              "x-base44": {
+                "title": "Modelo, s\u00e9rie ou refer\u00eancia alterado"
+              }
+            },
+            {
+              "when": "${ any((.trigger.data.changed_fields // [])[]; . | IN(\"qr_code\",\"name\")) }",
+              "then": "deny",
+              "x-base44": {
+                "title": "QR ou nome alterado"
+              }
+            },
+            {
+              "when": "${ true }",
+              "then": "allow"
+            }
+          ]
+        }
+      },
+      {
+        "allow": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": true
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Permitir opera\u00e7\u00e3o"
+          }
+        }
+      },
+      {
+        "deny": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": false,
+              "reason": "Permiss\u00e3o negada. Apenas o administrador pode alterar as propriedades de identifica\u00e7\u00e3o e as caracter\u00edsticas t\u00e9cnicas dos selos."
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Negar altera\u00e7\u00e3o de propriedade protegida"
+          }
+        }
+      },
+      {
+        "deny_inventory_finalized": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": false,
+              "reason": "Este invent\u00e1rio foi finalizado e encontra-se permanentemente bloqueado. N\u00e3o \u00e9 poss\u00edvel reabrir ou modificar os seus registos."
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Negar altera\u00e7\u00e3o a invent\u00e1rio finalizado"
+          }
+        }
+      },
+      {
+        "deny_inventory_reopen": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": false,
+              "reason": "N\u00e3o \u00e9 poss\u00edvel reabrir um invent\u00e1rio fechado. Inicie um novo invent\u00e1rio para uma nova contagem."
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Negar reabertura de invent\u00e1rio fechado"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": "${ .trigger.data.operation == \"update\" and (.trigger.data.entity_name == \"Equipment\" or .trigger.data.entity_name == \"SealInventorySession\") }",
+    "config": {
+      "trigger_type": "hook",
+      "events": [],
+      "hook_type": "entity_before_write"
+    }
+  },
+  "description": "Dupla protec\u00e7\u00e3o: (1) Apenas administradores podem alterar propriedades de identifica\u00e7\u00e3o e caracter\u00edsticas t\u00e9cnicas dos selos (Equipment). (2) Invent\u00e1rios finalizados s\u00e3o permanentemente imut\u00e1veis \u2014 nenhum utilizador, incluindo administradores, pode reabrir ou modificar os resultados. Invent\u00e1rios fechados n\u00e3o podem ser reabertos."
+}

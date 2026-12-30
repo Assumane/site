@@ -1,0 +1,186 @@
+{
+  "name": "PreventiveMaintenance",
+  "type": "object",
+  "properties": {
+    "equipment_id": {
+      "type": "string",
+      "description": "ID do equipamento associado"
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo da inspe\u00e7\u00e3o / tarefa"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada da manuten\u00e7\u00e3o"
+    },
+    "cycle_type": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "semiannual",
+        "annual",
+        "custom"
+      ],
+      "description": "Tipo de ciclo"
+    },
+    "cycle_days": {
+      "type": "number",
+      "description": "Dias entre inspec\u00e7\u00f5es (para ciclo personalizado)"
+    },
+    "last_done_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da \u00faltima execu\u00e7\u00e3o"
+    },
+    "next_due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da pr\u00f3xima inspec\u00e7\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "overdue",
+        "completed",
+        "paused"
+      ],
+      "default": "active",
+      "description": "Estado do plano"
+    },
+    "assigned_technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico respons\u00e1vel"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium",
+      "description": "Prioridade"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    },
+    "checklist": {
+      "type": "string",
+      "description": "JSON com checklist da manuten\u00e7\u00e3o [{item, status: ok/falha/na}]"
+    },
+    "completion_notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es finais da conclus\u00e3o"
+    },
+    "completed_by": {
+      "type": "string",
+      "description": "ID do utilizador que concluiu a manuten\u00e7\u00e3o"
+    },
+    "completed_by_name": {
+      "type": "string",
+      "description": "Nome do utilizador que concluiu"
+    },
+    "completed_at": {
+      "type": "string",
+      "description": "Data/hora da conclus\u00e3o (ISO)"
+    }
+  },
+  "required": [
+    "equipment_id",
+    "title",
+    "cycle_type",
+    "next_due_date"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "tecnico"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            }
+          ]
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "tecnico"
+              }
+            },
+            {
+              "data.assigned_technician_id": "{{user.id}}"
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "tecnico"
+              }
+            },
+            {
+              "data.assigned_technician_id": "{{user.id}}"
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

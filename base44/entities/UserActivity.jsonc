@@ -1,0 +1,177 @@
+{
+  "name": "UserActivity",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID do utilizador"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Nome do utilizador"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email do utilizador"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Perfil do utilizador"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "ID da sess\u00e3o"
+    },
+    "is_online": {
+      "type": "boolean",
+      "default": true,
+      "description": "Est\u00e1 online"
+    },
+    "presence_status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "busy",
+        "away",
+        "offline",
+        "in_meeting",
+        "dnd"
+      ],
+      "default": "available",
+      "description": "Estado de presen\u00e7a"
+    },
+    "last_seen": {
+      "type": "string",
+      "description": "\u00daltima actividade (ISO 8601)"
+    },
+    "login_time": {
+      "type": "string",
+      "description": "Hora de login (ISO 8600)"
+    },
+    "current_page": {
+      "type": "string",
+      "description": "P\u00e1gina actual"
+    },
+    "last_action": {
+      "type": "string",
+      "description": "\u00daltima ac\u00e7\u00e3o"
+    },
+    "last_action_time": {
+      "type": "string",
+      "description": "Hora da \u00faltima ac\u00e7\u00e3o"
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "Endere\u00e7o IP"
+    },
+    "city": {
+      "type": "string",
+      "description": "Cidade"
+    },
+    "country": {
+      "type": "string",
+      "description": "Pa\u00eds"
+    },
+    "device": {
+      "type": "string",
+      "description": "Dispositivo"
+    },
+    "browser": {
+      "type": "string",
+      "description": "Navegador"
+    },
+    "os": {
+      "type": "string",
+      "description": "Sistema Operativo"
+    },
+    "gps_lat": {
+      "type": "number",
+      "description": "Latitude GPS exacta em tempo real"
+    },
+    "gps_lng": {
+      "type": "number",
+      "description": "Longitude GPS exacta em tempo real"
+    },
+    "gps_accuracy": {
+      "type": "number",
+      "description": "Precis\u00e3o GPS em metros"
+    },
+    "gps_captured_at": {
+      "type": "string",
+      "description": "Data e hora da \u00faltima actualiza\u00e7\u00e3o GPS (ISO 8601)"
+    },
+    "gps_status": {
+      "type": "string",
+      "enum": [
+        "captured",
+        "denied",
+        "unavailable",
+        "unsupported"
+      ],
+      "description": "Estado da captura GPS"
+    },
+    "is_moving": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indica se o utilizador est\u00e1 em movimento"
+    },
+    "gps_speed": {
+      "type": "number",
+      "description": "Velocidade em m/s (se dispon\u00edvel)"
+    },
+    "ip_lat": {
+      "type": "number",
+      "description": "Latitude estimada por IP no login (sem permiss\u00e3o)"
+    },
+    "ip_lng": {
+      "type": "number",
+      "description": "Longitude estimada por IP no login (sem permiss\u00e3o)"
+    }
+  },
+  "required": [
+    "user_id",
+    "user_name"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

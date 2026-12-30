@@ -1,0 +1,370 @@
+{
+  "name": "Equipment",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do equipamento"
+    },
+    "equipment_number": {
+      "type": "string",
+      "description": "N\u00famero do equipamento"
+    },
+    "qr_code": {
+      "type": "string",
+      "description": "QR Code de identifica\u00e7\u00e3o (f\u00edsico ou gerado pelo SGM)"
+    },
+    "rr": {
+      "type": "string",
+      "description": "Refer\u00eancia de Repara\u00e7\u00e3o (RR)"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor"
+    },
+    "seal_type": {
+      "type": "string",
+      "enum": [
+        "Granel",
+        "Contentor",
+        "Combustivel",
+        "Master",
+        "Slave"
+      ],
+      "description": "Tipo de selo"
+    },
+    "supplier": {
+      "type": "string",
+      "enum": [
+        "NUCTECH",
+        "JOINTECH"
+      ],
+      "default": "NUCTECH",
+      "description": "Fabricante do equipamento"
+    },
+    "model": {
+      "type": "string",
+      "description": "Modelo do selo"
+    },
+    "lot": {
+      "type": "string",
+      "description": "Lote de entrada"
+    },
+    "current_location": {
+      "type": "string",
+      "description": "Localiza\u00e7\u00e3o atual espec\u00edfica"
+    },
+    "responsible_id": {
+      "type": "string",
+      "description": "ID do respons\u00e1vel atual"
+    },
+    "responsible_name": {
+      "type": "string",
+      "description": "Nome do respons\u00e1vel atual"
+    },
+    "last_movement_date": {
+      "type": "string",
+      "description": "Data da \u00faltima movimenta\u00e7\u00e3o (ISO)"
+    },
+    "last_movement_user": {
+      "type": "string",
+      "description": "Utilizador da \u00faltima movimenta\u00e7\u00e3o"
+    },
+    "last_physical_confirmation_date": {
+      "type": "string",
+      "description": "Data da \u00faltima confirma\u00e7\u00e3o f\u00edsica (ISO)"
+    },
+    "confirmed_by": {
+      "type": "string",
+      "description": "Utilizador que confirmou fisicamente"
+    },
+    "last_inventory_validation": {
+      "type": "string",
+      "description": "\u00daltima Valida\u00e7\u00e3o de Invent\u00e1rio (ISO datetime)"
+    },
+    "last_validation_user": {
+      "type": "string",
+      "description": "Utilizador que fez a \u00faltima valida\u00e7\u00e3o de invent\u00e1rio"
+    },
+    "inventory_status": {
+      "type": "string",
+      "enum": [
+        "confirmado",
+        "pendente",
+        "fantasma"
+      ],
+      "default": "pendente",
+      "description": "Estado de valida\u00e7\u00e3o de invent\u00e1rio (confirmado <90d, pendente, fantasma >=90d)"
+    },
+    "physical_status": {
+      "type": "string",
+      "enum": [
+        "confirmado",
+        "sem_confirmacao"
+      ],
+      "default": "sem_confirmacao",
+      "description": "Estado de confirma\u00e7\u00e3o f\u00edsica"
+    },
+    "entry_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de entrada no sistema"
+    },
+    "damage_type": {
+      "type": "string",
+      "enum": [
+        "cabo-rebentado",
+        "falta-posicionamento-geografico",
+        "problema-leds",
+        "bateria-danificada",
+        "ponta-fixa-movel-danificada",
+        "placa-simcard-danificada",
+        "selo-extraviado",
+        "outro"
+      ],
+      "description": "Tipo de avaria"
+    },
+    "required_repair": {
+      "type": "string",
+      "description": "O que \u00e9 necess\u00e1rio para reparar"
+    },
+    "entry_type": {
+      "type": "string",
+      "enum": [
+        "danificacao-total",
+        "backlog",
+        "por-reparar"
+      ],
+      "description": "Tipo de entrada do selo"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "entrada",
+        "por-reparar",
+        "sob-manutencao",
+        "saida",
+        "danificados-totalidade",
+        "backlog",
+        "reparado",
+        "disponivel",
+        "em_uso",
+        "em_transito",
+        "em_manutencao",
+        "danificado",
+        "perdido",
+        "furtado",
+        "inutilizado",
+        "destruido",
+        "transferido",
+        "sem_confirmacao",
+        "bloqueado",
+        "reservado"
+      ],
+      "default": "disponivel",
+      "description": "Estado do selo"
+    },
+    "secondary_status": {
+      "type": "string",
+      "enum": [
+        "reparado",
+        "em-teste",
+        "aguarda-pecas",
+        ""
+      ],
+      "description": "Estado secund\u00e1rio"
+    },
+    "technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico respons\u00e1vel"
+    },
+    "repair_parts_used": {
+      "type": "string",
+      "description": "JSON com pe\u00e7as usadas"
+    },
+    "repair_notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es da repara\u00e7\u00e3o"
+    },
+    "repair_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de repara\u00e7\u00e3o"
+    },
+    "material_supplier": {
+      "type": "string",
+      "description": "Fornecedor do material"
+    },
+    "estimated_repair_time": {
+      "type": "number",
+      "description": "Tempo previsto repara\u00e7\u00e3o (dias)"
+    },
+    "required_consumable": {
+      "type": "string",
+      "description": "Consum\u00edvel necess\u00e1rio"
+    },
+    "serial_number": {
+      "type": "string",
+      "description": "N\u00famero de s\u00e9rie"
+    },
+    "location": {
+      "type": "string",
+      "description": "Localiza\u00e7\u00e3o"
+    },
+    "purchase_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de aquisi\u00e7\u00e3o"
+    },
+    "warranty_expiry": {
+      "type": "string",
+      "format": "date",
+      "description": "Validade da garantia"
+    },
+    "last_maintenance": {
+      "type": "string",
+      "format": "date",
+      "description": "\u00daltima manuten\u00e7\u00e3o"
+    },
+    "next_maintenance": {
+      "type": "string",
+      "format": "date",
+      "description": "Pr\u00f3xima manuten\u00e7\u00e3o"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Imagem do activo"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "name",
+    "equipment_number",
+    "corridor",
+    "seal_type"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.region": "GERAL"
+          }
+        },
+        {
+          "$and": [
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            },
+            {
+              "user_condition": {
+                "role": "tecnico"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

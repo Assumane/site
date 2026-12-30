@@ -1,0 +1,121 @@
+{
+  "name": "SecurityPolicy",
+  "type": "object",
+  "properties": {
+    "policy_name": {
+      "type": "string",
+      "default": "default",
+      "description": "Nome da pol\u00edtica"
+    },
+    "max_login_attempts": {
+      "type": "number",
+      "default": 5,
+      "description": "M\u00e1ximo de tentativas antes de bloquear"
+    },
+    "lockout_duration_minutes": {
+      "type": "number",
+      "default": 15,
+      "description": "Dura\u00e7\u00e3o do bloqueio (minutos)"
+    },
+    "session_timeout_minutes": {
+      "type": "number",
+      "default": 30,
+      "description": "Timeout de sess\u00e3o por inatividade (min)"
+    },
+    "mfa_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "MFA obrigat\u00f3rio para todos os utilizadores"
+    },
+    "mfa_required_roles": {
+      "type": "string",
+      "description": "JSON com roles que exigem MFA"
+    },
+    "trusted_device_expiry_days": {
+      "type": "number",
+      "default": 30,
+      "description": "Validade do dispositivo confi\u00e1vel (dias)"
+    },
+    "password_min_length": {
+      "type": "number",
+      "default": 8,
+      "description": "Tamanho m\u00ednimo da palavra-passe"
+    },
+    "password_require_special": {
+      "type": "boolean",
+      "default": true,
+      "description": "Exigir caracteres especiais"
+    },
+    "password_require_numbers": {
+      "type": "boolean",
+      "default": true,
+      "description": "Exigir n\u00fameros"
+    },
+    "password_require_uppercase": {
+      "type": "boolean",
+      "default": true,
+      "description": "Exigir mai\u00fasculas"
+    },
+    "password_expiry_days": {
+      "type": "number",
+      "default": 90,
+      "description": "Expira\u00e7\u00e3o da palavra-passe (dias)"
+    },
+    "captcha_after_attempts": {
+      "type": "number",
+      "default": 3,
+      "description": "Mostrar captcha ap\u00f3s N tentativas falhadas"
+    },
+    "new_device_requires_otp": {
+      "type": "boolean",
+      "default": true,
+      "description": "Novo dispositivo exige verifica\u00e7\u00e3o OTP"
+    },
+    "unusual_location_alert": {
+      "type": "boolean",
+      "default": true,
+      "description": "Alertar sobre localiza\u00e7\u00e3o invulgar"
+    },
+    "simultaneous_login_alert": {
+      "type": "boolean",
+      "default": true,
+      "description": "Alertar sobre logins simult\u00e2neos"
+    },
+    "off_hours_alert": {
+      "type": "boolean",
+      "default": true,
+      "description": "Alertar sobre acessos fora do hor\u00e1rio normal"
+    },
+    "off_hours_start": {
+      "type": "number",
+      "default": 22,
+      "description": "In\u00edcio do hor\u00e1rio restrito (hora)"
+    },
+    "off_hours_end": {
+      "type": "number",
+      "default": 7,
+      "description": "Fim do hor\u00e1rio restrito (hora)"
+    }
+  },
+  "required": [
+    "policy_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

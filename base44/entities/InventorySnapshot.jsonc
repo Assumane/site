@@ -1,0 +1,237 @@
+{
+  "name": "InventorySnapshot",
+  "type": "object",
+  "properties": {
+    "snapshot_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do snapshot (yyyy-mm-dd)"
+    },
+    "snapshot_time": {
+      "type": "string",
+      "description": "Hora do snapshot (HH:MM)"
+    },
+    "snapshot_datetime": {
+      "type": "string",
+      "description": "Data/hora completa do snapshot (ISO)"
+    },
+    "inventory_type": {
+      "type": "string",
+      "enum": [
+        "diario",
+        "geral"
+      ],
+      "description": "Tipo de invent\u00e1rio (diario ou geral)"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "ID da sess\u00e3o de invent\u00e1rio (se geral)"
+    },
+    "session_number": {
+      "type": "string",
+      "description": "N\u00famero da sess\u00e3o (snapshot)"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul",
+        ""
+      ],
+      "description": "Corredor (vazio = todos)"
+    },
+    "terminal": {
+      "type": "string",
+      "description": "Terminal/localiza\u00e7\u00e3o"
+    },
+    "user_ids": {
+      "type": "string",
+      "description": "JSON array com IDs dos utilizadores"
+    },
+    "user_names": {
+      "type": "string",
+      "description": "JSON array com nomes dos utilizadores"
+    },
+    "total_seals": {
+      "type": "number",
+      "default": 0,
+      "description": "Total de selos no snapshot"
+    },
+    "confirmed": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos confirmados/validados"
+    },
+    "not_found": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos n\u00e3o encontrados"
+    },
+    "damaged": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos danificados"
+    },
+    "lost": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos perdidos/furtados"
+    },
+    "in_transit": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos em tr\u00e2nsito"
+    },
+    "in_maintenance": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos em manuten\u00e7\u00e3o"
+    },
+    "available": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos dispon\u00edveis"
+    },
+    "new_seals": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos novos (entrada no dia)"
+    },
+    "repaired": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos reparados"
+    },
+    "pending": {
+      "type": "number",
+      "default": 0,
+      "description": "Selos pendentes (n\u00e3o validados)"
+    },
+    "observations": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es do invent\u00e1rio"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "rascunho",
+        "concluido",
+        "corrigido"
+      ],
+      "default": "concluido",
+      "description": "Estado do snapshot"
+    },
+    "is_protected": {
+      "type": "boolean",
+      "default": true,
+      "description": "Snapshot protegido (imut\u00e1vel ap\u00f3s fecho)"
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "ID do utilizador que criou"
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Nome do utilizador que criou"
+    },
+    "closed_at": {
+      "type": "string",
+      "description": "Data/hora de fecho (ISO)"
+    },
+    "correction_history": {
+      "type": "string",
+      "description": "JSON array com hist\u00f3rico de corre\u00e7\u00f5es [{field, old_value, new_value, reason, user_name, corrected_at}]"
+    }
+  },
+  "required": [
+    "snapshot_date",
+    "inventory_type",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "supervisor"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.region": "GERAL"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "supervisor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

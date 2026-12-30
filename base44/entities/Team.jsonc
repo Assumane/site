@@ -1,0 +1,46 @@
+{
+  "name": "Team",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome da equipa"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Opera\u00e7\u00f5es",
+        "Manuten\u00e7\u00e3o",
+        "Compras",
+        "Outro"
+      ],
+      "default": "Outro",
+      "description": "Tipo de equipa"
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Criado por"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

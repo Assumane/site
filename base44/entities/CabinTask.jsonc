@@ -1,0 +1,179 @@
+{
+  "name": "CabinTask",
+  "type": "object",
+  "properties": {
+    "work_order_id": {
+      "type": "string",
+      "description": "ID da OM"
+    },
+    "work_order_number": {
+      "type": "string",
+      "description": "N\u00ba da OM (snapshot)"
+    },
+    "cabin_id": {
+      "type": "string",
+      "description": "ID da cabine"
+    },
+    "cabin_name": {
+      "type": "string",
+      "description": "Nome da cabine (snapshot)"
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo da fase/tarefa"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do trabalho"
+    },
+    "sequence": {
+      "type": "number",
+      "default": 1,
+      "description": "Ordem da fase"
+    },
+    "responsible_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico respons\u00e1vel"
+    },
+    "responsible_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico respons\u00e1vel"
+    },
+    "started_at": {
+      "type": "string",
+      "description": "In\u00edcio (ISO)"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Prazo"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "em_andamento",
+        "pausada",
+        "concluida",
+        "cancelada"
+      ],
+      "default": "pendente",
+      "description": "Estado da tarefa"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0,
+      "description": "Percentagem de conclus\u00e3o (0-100)"
+    },
+    "materials_used": {
+      "type": "string",
+      "description": "JSON com materiais/pe\u00e7as [{part_id, name, quantity}]"
+    },
+    "photos": {
+      "type": "string",
+      "description": "JSON com fotografias [{url, name}]"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    },
+    "completed_at": {
+      "type": "string",
+      "description": "Conclus\u00e3o (ISO)"
+    },
+    "transferred_from_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico que transferiu"
+    },
+    "transferred_from_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico que transferiu"
+    },
+    "transfer_reason": {
+      "type": "string",
+      "description": "Motivo da transfer\u00eancia"
+    },
+    "transfer_notes": {
+      "type": "string",
+      "description": "O que j\u00e1 foi realizado / o que falta"
+    },
+    "transfer_date": {
+      "type": "string",
+      "description": "Data da transfer\u00eancia (ISO)"
+    },
+    "transfer_count": {
+      "type": "number",
+      "default": 0,
+      "description": "N\u00ba de transfer\u00eancias"
+    }
+  },
+  "required": [
+    "work_order_id",
+    "title",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

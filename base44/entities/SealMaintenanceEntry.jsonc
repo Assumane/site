@@ -1,0 +1,341 @@
+{
+  "name": "SealMaintenanceEntry",
+  "type": "object",
+  "properties": {
+    "equipment_id": {
+      "type": "string",
+      "description": "ID do selo (Equipment)"
+    },
+    "equipment_number": {
+      "type": "string",
+      "description": "N\u00famero do selo (snapshot)"
+    },
+    "qr_code": {
+      "type": "string",
+      "description": "QR Code do selo (snapshot)"
+    },
+    "seal_type": {
+      "type": "string",
+      "enum": [
+        "Granel",
+        "Contentor",
+        "Combustivel",
+        "Master",
+        "Slave"
+      ],
+      "description": "Tipo de selo (snapshot)"
+    },
+    "supplier": {
+      "type": "string",
+      "enum": [
+        "NUCTECH",
+        "JOINTECH"
+      ],
+      "description": "Fabricante (snapshot)"
+    },
+    "model": {
+      "type": "string",
+      "description": "Modelo do selo (snapshot)"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor (snapshot)"
+    },
+    "location": {
+      "type": "string",
+      "description": "Localiza\u00e7\u00e3o de origem (snapshot)"
+    },
+    "entry_number": {
+      "type": "number",
+      "default": 1,
+      "description": "N\u00famero sequencial da entrada na manuten\u00e7\u00e3o (contador individual do selo)"
+    },
+    "entry_date": {
+      "type": "string",
+      "description": "Data e hora da entrada na manuten\u00e7\u00e3o (ISO)"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Motivo da avaria"
+    },
+    "damage_type": {
+      "type": "string",
+      "enum": [
+        "cabo-rebentado",
+        "falta-posicionamento-geografico",
+        "problema-leds",
+        "bateria-danificada",
+        "ponta-fixa-movel-danificada",
+        "placa-simcard-danificada",
+        "selo-extraviado",
+        "outro"
+      ],
+      "description": "Categoria da avaria"
+    },
+    "damage_category": {
+      "type": "string",
+      "enum": [
+        "funcional",
+        "fisico"
+      ],
+      "description": "Natureza da avaria"
+    },
+    "damage_description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada da avaria"
+    },
+    "physical_state": {
+      "type": "string",
+      "description": "Estado f\u00edsico do equipamento na entrada"
+    },
+    "functional_state": {
+      "type": "string",
+      "description": "Estado funcional do equipamento na entrada"
+    },
+    "technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico respons\u00e1vel pelo diagn\u00f3stico"
+    },
+    "technician_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico respons\u00e1vel pelo diagn\u00f3stico"
+    },
+    "diagnosis_date": {
+      "type": "string",
+      "description": "Data do diagn\u00f3stico (ISO)"
+    },
+    "diagnosis_notes": {
+      "type": "string",
+      "description": "Notas do diagn\u00f3stico t\u00e9cnico"
+    },
+    "repair_date": {
+      "type": "string",
+      "description": "Data da repara\u00e7\u00e3o (ISO)"
+    },
+    "repair_technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico que executou a repara\u00e7\u00e3o"
+    },
+    "repair_technician_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico que executou a repara\u00e7\u00e3o"
+    },
+    "repair_parts": {
+      "type": "string",
+      "description": "JSON com componentes substitu\u00eddos [{part_id, name, code, quantity, unit_cost}]"
+    },
+    "repair_notes": {
+      "type": "string",
+      "description": "Notas da repara\u00e7\u00e3o"
+    },
+    "repair_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Custo da manuten\u00e7\u00e3o (MZN)"
+    },
+    "repair_success": {
+      "type": "boolean",
+      "description": "Repara\u00e7\u00e3o bem-sucedida"
+    },
+    "test_date": {
+      "type": "string",
+      "description": "Data do teste funcional (ISO)"
+    },
+    "test_technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico que executou o teste"
+    },
+    "test_technician_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico que executou o teste"
+    },
+    "test_result": {
+      "type": "string",
+      "enum": [
+        "passou",
+        "nao_passou",
+        "nao_aplicavel"
+      ],
+      "description": "Resultado do teste funcional"
+    },
+    "test_notes": {
+      "type": "string",
+      "description": "Notas do teste funcional"
+    },
+    "exit_date": {
+      "type": "string",
+      "description": "Data de sa\u00edda da manuten\u00e7\u00e3o (ISO)"
+    },
+    "exit_state": {
+      "type": "string",
+      "enum": [
+        "reparado",
+        "disponivel",
+        "bloqueado",
+        "retirado",
+        "outro"
+      ],
+      "description": "Estado de sa\u00edda"
+    },
+    "exit_technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico que validou a sa\u00edda"
+    },
+    "exit_technician_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico que validou a sa\u00edda"
+    },
+    "downtime_days": {
+      "type": "number",
+      "default": 0,
+      "description": "Tempo de indisponibilidade (dias)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aberta",
+        "em_diagnostico",
+        "em_reparacao",
+        "concluida",
+        "cancelada"
+      ],
+      "default": "aberta",
+      "description": "Estado da interven\u00e7\u00e3o"
+    },
+    "is_recurrent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indica avaria reincidente (mesma categoria em <=90 dias)"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Gestor/Admin que validou a interven\u00e7\u00e3o"
+    },
+    "approved_at": {
+      "type": "string",
+      "description": "Data de valida\u00e7\u00e3o (ISO)"
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "ID do utilizador que criou o registo"
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Nome do utilizador que criou o registo"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es gerais"
+    }
+  },
+  "required": [
+    "equipment_id",
+    "entry_number",
+    "entry_date",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.region": "GERAL"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.technician_id": "{{user.id}}"
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "SISTEMA DE GESTAO DA MANUTENCAO MECTS",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

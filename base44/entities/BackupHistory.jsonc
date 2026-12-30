@@ -1,0 +1,141 @@
+{
+  "name": "BackupHistory",
+  "type": "object",
+  "properties": {
+    "backup_id": {
+      "type": "string",
+      "description": "Identificador \u00fanico do backup (ex: BK-SIGMA-20261002-123456-AB12)"
+    },
+    "filename": {
+      "type": "string",
+      "description": "Nome do ficheiro de backup original"
+    },
+    "backup_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do backup (yyyy-mm-dd)"
+    },
+    "backup_time": {
+      "type": "string",
+      "description": "Hora do backup (HH:MM)"
+    },
+    "backup_datetime": {
+      "type": "string",
+      "description": "Data/hora completa (ISO)"
+    },
+    "backup_type": {
+      "type": "string",
+      "enum": [
+        "completo",
+        "parcial",
+        "manual",
+        "automatico"
+      ],
+      "description": "Tipo de backup"
+    },
+    "file_size": {
+      "type": "number",
+      "default": 0,
+      "description": "Tamanho do ficheiro em bytes"
+    },
+    "file_size_label": {
+      "type": "string",
+      "description": "Tamanho formatado (KB/MB)"
+    },
+    "file_hash": {
+      "type": "string",
+      "description": "Hash/checksum SHA-256 do conte\u00fado JSON"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "URI do ficheiro original no armazenamento privado (para restauro)"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL assinado tempor\u00e1rio (quando gerado para download)"
+    },
+    "entity_count": {
+      "type": "number",
+      "default": 0,
+      "description": "N\u00famero de entidades inclu\u00eddas no backup"
+    },
+    "record_count": {
+      "type": "number",
+      "default": 0,
+      "description": "N\u00famero total de registos no backup"
+    },
+    "recipient": {
+      "type": "string",
+      "description": "E-mail do destinat\u00e1rio"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "sucesso",
+        "falha",
+        "em_curso"
+      ],
+      "default": "em_curso",
+      "description": "Estado do backup"
+    },
+    "email_status": {
+      "type": "string",
+      "enum": [
+        "enviado",
+        "falhou",
+        "nao_enviado",
+        "pendente"
+      ],
+      "default": "pendente",
+      "description": "Estado do envio por e-mail"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Mensagem de erro (quando existe)"
+    },
+    "triggered_by": {
+      "type": "string",
+      "description": "Origem: manual ou automatico"
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Nome do utilizador que executou"
+    },
+    "restored_at": {
+      "type": "string",
+      "description": "Data/hora da \u00faltima restaura\u00e7\u00e3o (ISO)"
+    },
+    "restored_by": {
+      "type": "string",
+      "description": "Utilizador que restaurou"
+    }
+  },
+  "required": [
+    "backup_id",
+    "backup_date",
+    "backup_type",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

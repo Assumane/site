@@ -1,0 +1,156 @@
+{
+  "name": "ChatMessage",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "Conte\u00fado da mensagem (texto)"
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "file",
+        "meeting_invite",
+        "system"
+      ],
+      "default": "text",
+      "description": "Tipo de mensagem"
+    },
+    "sender_name": {
+      "type": "string",
+      "description": "Nome do remetente"
+    },
+    "sender_id": {
+      "type": "string",
+      "description": "ID do utilizador"
+    },
+    "sender_role": {
+      "type": "string",
+      "description": "Papel do utilizador"
+    },
+    "room": {
+      "type": "string",
+      "default": "geral",
+      "description": "Sala de chat"
+    },
+    "channel_id": {
+      "type": "string",
+      "description": "ID do canal (equipa)"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL do ficheiro anexado"
+    },
+    "file_name": {
+      "type": "string",
+      "description": "Nome original do ficheiro"
+    },
+    "file_size": {
+      "type": "number",
+      "description": "Tamanho em bytes"
+    },
+    "file_type": {
+      "type": "string",
+      "description": "MIME type do ficheiro"
+    },
+    "file_extension": {
+      "type": "string",
+      "description": "Extens\u00e3o do ficheiro"
+    },
+    "file_status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "delivered",
+        "viewed"
+      ],
+      "default": "sent",
+      "description": "Estado de entrega do ficheiro"
+    },
+    "meeting_id": {
+      "type": "string",
+      "description": "ID da reuni\u00e3o associada"
+    },
+    "meeting_title": {
+      "type": "string",
+      "description": "T\u00edtulo da reuni\u00e3o (snapshot)"
+    },
+    "meeting_type": {
+      "type": "string",
+      "description": "Tipo de reuni\u00e3o (snapshot)"
+    },
+    "meeting_jitsi_room": {
+      "type": "string",
+      "description": "Nome da sala Jitsi (snapshot)"
+    },
+    "reply_to": {
+      "type": "string",
+      "description": "ID da mensagem respondida"
+    },
+    "reply_to_content": {
+      "type": "string",
+      "description": "Conte\u00fado da mensagem respondida (snapshot)"
+    },
+    "reply_to_sender": {
+      "type": "string",
+      "description": "Remetente da mensagem respondida (snapshot)"
+    },
+    "reactions": {
+      "type": "string",
+      "description": "JSON com reac\u00e7\u00f5es {emoji: [user_ids]}"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "urgent",
+        "important",
+        "informational"
+      ],
+      "default": "normal",
+      "description": "Prioridade da mensagem"
+    },
+    "read_by": {
+      "type": "string",
+      "description": "JSON com IDs de utilizadores que leram"
+    },
+    "pinned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mensagem fixada"
+    },
+    "pinned_by": {
+      "type": "string",
+      "description": "ID de quem fixou a mensagem"
+    }
+  },
+  "required": [
+    "sender_name",
+    "room",
+    "message_type"
+  ],
+  "rls": {
+    "create": {
+      "data.sender_id": "{{user.id}}"
+    },
+    "read": null,
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.sender_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

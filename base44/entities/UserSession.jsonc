@@ -1,0 +1,155 @@
+{
+  "name": "UserSession",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID do utilizador"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Nome do utilizador"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email do utilizador"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Perfil do utilizador"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "ID \u00fanico da sess\u00e3o"
+    },
+    "login_time": {
+      "type": "string",
+      "description": "Hora de login (ISO 8601)"
+    },
+    "logout_time": {
+      "type": "string",
+      "description": "Hora de logout (ISO 8601)"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Dura\u00e7\u00e3o em minutos"
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "Endere\u00e7o IP"
+    },
+    "city": {
+      "type": "string",
+      "description": "Cidade"
+    },
+    "country": {
+      "type": "string",
+      "description": "Pa\u00eds"
+    },
+    "device": {
+      "type": "string",
+      "description": "Dispositivo"
+    },
+    "browser": {
+      "type": "string",
+      "description": "Navegador"
+    },
+    "os": {
+      "type": "string",
+      "description": "Sistema Operativo"
+    },
+    "end_reason": {
+      "type": "string",
+      "enum": [
+        "manual_logout",
+        "session_expired",
+        "forced_logout",
+        "connection_lost",
+        "unknown"
+      ],
+      "default": "unknown",
+      "description": "Motivo do encerramento"
+    },
+    "gps_lat": {
+      "type": "number",
+      "description": "Latitude GPS real do dispositivo no login"
+    },
+    "gps_lng": {
+      "type": "number",
+      "description": "Longitude GPS real do dispositivo no login"
+    },
+    "gps_accuracy": {
+      "type": "number",
+      "description": "Precis\u00e3o GPS em metros no login"
+    },
+    "gps_captured_at": {
+      "type": "string",
+      "description": "Data e hora da captura GPS no login (ISO 8601)"
+    },
+    "gps_status": {
+      "type": "string",
+      "enum": [
+        "captured",
+        "denied",
+        "unavailable",
+        "unsupported"
+      ],
+      "description": "Estado da captura GPS no login"
+    },
+    "ip_lat": {
+      "type": "number",
+      "description": "Latitude estimada por IP no login (sem permiss\u00e3o)"
+    },
+    "ip_lng": {
+      "type": "number",
+      "description": "Longitude estimada por IP no login (sem permiss\u00e3o)"
+    }
+  },
+  "required": [
+    "user_id",
+    "user_name",
+    "login_time"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "auditor"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

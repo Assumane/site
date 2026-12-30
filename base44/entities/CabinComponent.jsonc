@@ -1,0 +1,168 @@
+{
+  "name": "CabinComponent",
+  "type": "object",
+  "properties": {
+    "cabin_id": {
+      "type": "string",
+      "description": "ID da cabine"
+    },
+    "cabin_name": {
+      "type": "string",
+      "description": "Nome da cabine (snapshot)"
+    },
+    "cabin_code": {
+      "type": "string",
+      "description": "C\u00f3digo da cabine (snapshot)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nome do componente"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "entrada_corrente",
+        "quadro_eletrico",
+        "tomadas",
+        "iluminacao",
+        "ar_condicionado",
+        "ups",
+        "rede_dados",
+        "switch",
+        "router",
+        "computadores",
+        "impressora",
+        "cctv",
+        "controlo_acesso",
+        "incendio",
+        "portas_fechaduras",
+        "mobiliario",
+        "outro"
+      ],
+      "default": "outro",
+      "description": "Tipo de componente"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "operacional",
+        "com_falha",
+        "em_reparacao",
+        "reparado",
+        "aguardando_peca",
+        "desativado"
+      ],
+      "default": "operacional",
+      "description": "Estado do componente"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o t\u00e9cnica"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Marca"
+    },
+    "model": {
+      "type": "string",
+      "description": "Modelo"
+    },
+    "serial_number": {
+      "type": "string",
+      "description": "N\u00ba de s\u00e9rie"
+    },
+    "install_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de instala\u00e7\u00e3o"
+    },
+    "last_maintenance": {
+      "type": "string",
+      "format": "date",
+      "description": "\u00daltima manuten\u00e7\u00e3o"
+    },
+    "failure_count": {
+      "type": "number",
+      "default": 0,
+      "description": "N\u00ba de falhas registadas"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "cabin_id",
+    "name",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

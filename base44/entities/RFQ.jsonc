@@ -1,0 +1,205 @@
+{
+  "name": "RFQ",
+  "type": "object",
+  "properties": {
+    "rfq_number": {
+      "type": "string",
+      "description": "N\u00famero \u00fanico e sequencial (ex: RFQ-2026-0001)"
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo da cota\u00e7\u00e3o"
+    },
+    "part_id": {
+      "type": "string",
+      "description": "ID da pe\u00e7a (legacy single-item)"
+    },
+    "part_name": {
+      "type": "string",
+      "description": "Nome da pe\u00e7a (legacy single-item)"
+    },
+    "part_code": {
+      "type": "string",
+      "description": "C\u00f3digo da pe\u00e7a (legacy single-item)"
+    },
+    "supplier": {
+      "type": "string",
+      "description": "Nome do fornecedor (ou lista separada por v\u00edrgulas para multi-fornecedor)"
+    },
+    "supplier_email": {
+      "type": "string",
+      "description": "Email do fornecedor (ou lista separada por v\u00edrgulas)"
+    },
+    "supplier_list": {
+      "type": "string",
+      "description": "JSON com fornecedores [{name, email}]"
+    },
+    "items": {
+      "type": "string",
+      "description": "JSON com itens da cota\u00e7\u00e3o [{item_no, description, category, tech_spec, quantity, unit, unit_price, total, notes}]"
+    },
+    "total_value": {
+      "type": "number",
+      "default": 0,
+      "description": "Valor total da cota\u00e7\u00e3o (soma dos totais de todos os itens)"
+    },
+    "quantity_requested": {
+      "type": "number",
+      "default": 1,
+      "description": "Quantidade solicitada (legacy single-item)"
+    },
+    "current_stock": {
+      "type": "number",
+      "description": "Stock actual na altura da solicita\u00e7\u00e3o (legacy)"
+    },
+    "min_stock": {
+      "type": "number",
+      "description": "Stock m\u00ednimo na altura da solicita\u00e7\u00e3o (legacy)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "automatic",
+        "manual"
+      ],
+      "description": "Tipo: autom\u00e1tica ou manual"
+    },
+    "requested_by_id": {
+      "type": "string",
+      "description": "ID do utilizador que solicitou"
+    },
+    "requested_by_name": {
+      "type": "string",
+      "description": "Nome do utilizador respons\u00e1vel"
+    },
+    "requested_by_email": {
+      "type": "string",
+      "description": "Email do utilizador que solicitou (CC)"
+    },
+    "manager_name": {
+      "type": "string",
+      "description": "Nome do gestor respons\u00e1vel"
+    },
+    "manager_email": {
+      "type": "string",
+      "description": "Email do gestor respons\u00e1vel (CC em autom\u00e1tica)"
+    },
+    "department": {
+      "type": "string",
+      "description": "Departamento/Site"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Prazo de resposta do fornecedor"
+    },
+    "recipients": {
+      "type": "string",
+      "description": "Resumo dos destinat\u00e1rios (TO + CC)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "rascunho",
+        "enviada",
+        "cotacao-recebida",
+        "aprovada",
+        "cancelada",
+        "encerrada"
+      ],
+      "default": "rascunho",
+      "description": "Estado da cota\u00e7\u00e3o"
+    },
+    "sent_date": {
+      "type": "string",
+      "description": "Data e hora do envio (ISO)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es gerais"
+    },
+    "attachments": {
+      "type": "string",
+      "description": "JSON com lista de anexos [{type, name, file_url}]"
+    },
+    "audit_history": {
+      "type": "string",
+      "description": "JSON com hist\u00f3rico de altera\u00e7\u00f5es [{action, user, timestamp, details}]"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor"
+    },
+    "email_error": {
+      "type": "string",
+      "description": "Erro de envio, se houver"
+    }
+  },
+  "required": [
+    "rfq_number",
+    "type"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        },
+        {
+          "data.requested_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "data.requested_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

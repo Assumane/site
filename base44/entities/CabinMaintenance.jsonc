@@ -1,0 +1,208 @@
+{
+  "name": "CabinMaintenance",
+  "type": "object",
+  "properties": {
+    "cabin_id": {
+      "type": "string",
+      "description": "ID da cabine"
+    },
+    "cabin_name": {
+      "type": "string",
+      "description": "Nome da cabine (snapshot)"
+    },
+    "cabin_code": {
+      "type": "string",
+      "description": "C\u00f3digo da cabine (snapshot)"
+    },
+    "component_id": {
+      "type": "string",
+      "description": "ID do componente"
+    },
+    "component_name": {
+      "type": "string",
+      "description": "Nome do componente (snapshot)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "preventiva",
+        "correctiva",
+        "inspecao",
+        "extraordinaria"
+      ],
+      "default": "preventiva",
+      "description": "Tipo de manuten\u00e7\u00e3o"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o da atividade"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "baixa",
+        "media",
+        "alta",
+        "critica"
+      ],
+      "default": "media",
+      "description": "Prioridade"
+    },
+    "technician_id": {
+      "type": "string",
+      "description": "ID do t\u00e9cnico respons\u00e1vel"
+    },
+    "technician_name": {
+      "type": "string",
+      "description": "Nome do t\u00e9cnico respons\u00e1vel"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data prevista"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "description": "Hora prevista"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Prazo"
+    },
+    "periodicity": {
+      "type": "string",
+      "enum": [
+        "none",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "semiannual",
+        "annual"
+      ],
+      "default": "none",
+      "description": "Periodicidade"
+    },
+    "checklist": {
+      "type": "string",
+      "description": "JSON com checklist [{item, status}]"
+    },
+    "parts_needed": {
+      "type": "string",
+      "description": "JSON com pe\u00e7as necess\u00e1rias [{part_id, name, quantity}]"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "agendada",
+        "em_execucao",
+        "concluida",
+        "cancelada",
+        "atrasada"
+      ],
+      "default": "agendada",
+      "description": "Estado"
+    },
+    "work_order_id": {
+      "type": "string",
+      "description": "ID da OM gerada"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "cabin_id",
+    "type",
+    "scheduled_date"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.region": "GERAL"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "tecnico"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

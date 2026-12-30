@@ -1,0 +1,335 @@
+{
+  "name": "Part",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do material/pe\u00e7a"
+    },
+    "code": {
+      "type": "string",
+      "description": "C\u00f3digo interno/SKU"
+    },
+    "manufacturer_code": {
+      "type": "string",
+      "description": "C\u00f3digo do fabricante"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o t\u00e9cnica"
+    },
+    "material_type": {
+      "type": "string",
+      "enum": [
+        "consumivel",
+        "peca"
+      ],
+      "description": "Tipo de material"
+    },
+    "category": {
+      "type": "string",
+      "description": "Categoria"
+    },
+    "subcategory": {
+      "type": "string",
+      "description": "Subcategoria"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Marca"
+    },
+    "model": {
+      "type": "string",
+      "description": "Modelo"
+    },
+    "compatible_equipment": {
+      "type": "string",
+      "description": "JSON com IDs/nomes de equipamentos compat\u00edveis"
+    },
+    "unit": {
+      "type": "string",
+      "default": "un",
+      "description": "Unidade de medida"
+    },
+    "location": {
+      "type": "string",
+      "description": "Localiza\u00e7\u00e3o"
+    },
+    "warehouse": {
+      "type": "string",
+      "description": "Armaz\u00e9m"
+    },
+    "quantity_entrada": {
+      "type": "number",
+      "default": 0,
+      "description": "Quantidade de entrada"
+    },
+    "current_stock": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock f\u00edsico actual"
+    },
+    "stock_reserved": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock reservado"
+    },
+    "stock_in_transit": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock em tr\u00e2nsito"
+    },
+    "min_stock": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock m\u00ednimo"
+    },
+    "max_stock": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock m\u00e1ximo"
+    },
+    "reorder_point": {
+      "type": "number",
+      "default": 0,
+      "description": "Ponto de reposi\u00e7\u00e3o"
+    },
+    "recommended_replenishment": {
+      "type": "number",
+      "default": 0,
+      "description": "Quantidade recomendada para reposi\u00e7\u00e3o"
+    },
+    "lead_time_days": {
+      "type": "number",
+      "default": 0,
+      "description": "Lead time do fornecedor (dias)"
+    },
+    "corridor": {
+      "type": "string",
+      "enum": [
+        "Norte",
+        "Centro",
+        "Sul"
+      ],
+      "description": "Corredor/Site"
+    },
+    "supplier": {
+      "type": "string",
+      "description": "Fornecedor principal"
+    },
+    "supplier_email": {
+      "type": "string",
+      "description": "Email do fornecedor (para cota\u00e7\u00f5es)"
+    },
+    "preferred_supplier": {
+      "type": "string",
+      "description": "Fornecedor preferencial"
+    },
+    "alternative_suppliers": {
+      "type": "string",
+      "description": "JSON com fornecedores alternativos [{name, email, price}]"
+    },
+    "buyer_name": {
+      "type": "string",
+      "description": "Respons\u00e1vel pelas compras"
+    },
+    "replenishment_priority": {
+      "type": "string",
+      "enum": [
+        "baixa",
+        "media",
+        "alta",
+        "critica"
+      ],
+      "default": "media",
+      "description": "Prioridade de reposi\u00e7\u00e3o"
+    },
+    "criticality": {
+      "type": "string",
+      "enum": [
+        "baixa",
+        "media",
+        "alta",
+        "critica"
+      ],
+      "default": "media",
+      "description": "Criticidade da pe\u00e7a"
+    },
+    "auto_rfq_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Envio autom\u00e1tico de cota\u00e7\u00e3o quando stock \u2264 m\u00ednimo"
+    },
+    "auto_rfq_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indica se RFQ autom\u00e1tica j\u00e1 foi enviada"
+    },
+    "auto_purchase_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Abertura autom\u00e1tica de processo de compra"
+    },
+    "cost": {
+      "type": "number",
+      "description": "Custo unit\u00e1rio actual (MZN)"
+    },
+    "last_purchase_price": {
+      "type": "number",
+      "description": "\u00daltimo pre\u00e7o de compra (MZN)"
+    },
+    "avg_price": {
+      "type": "number",
+      "description": "Pre\u00e7o m\u00e9dio ponderado (MZN)"
+    },
+    "min_price_historical": {
+      "type": "number",
+      "description": "Menor pre\u00e7o hist\u00f3rico (MZN)"
+    },
+    "max_price_historical": {
+      "type": "number",
+      "description": "Maior pre\u00e7o hist\u00f3rico (MZN)"
+    },
+    "total_cost_accumulated": {
+      "type": "number",
+      "default": 0,
+      "description": "Custo total acumulado (MZN)"
+    },
+    "last_purchase_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da \u00faltima compra"
+    },
+    "last_usage_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da \u00faltima utiliza\u00e7\u00e3o"
+    },
+    "avg_consumption": {
+      "type": "number",
+      "default": 0,
+      "description": "Consumo m\u00e9dio mensal"
+    },
+    "part_status": {
+      "type": "string",
+      "enum": [
+        "activo",
+        "obsoleto",
+        "suspenso"
+      ],
+      "default": "activo",
+      "description": "Estado da pe\u00e7a"
+    },
+    "documents": {
+      "type": "string",
+      "description": "JSON com documentos [{type, name, file_url}]"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "name",
+    "code"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "tecnico"
+              }
+            }
+          ]
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.region": "GERAL"
+          }
+        },
+        {
+          "data.corridor": "{{user.data.corridor}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "data.region": "GERAL"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "data.corridor": "{{user.data.corridor}}"
+            },
+            {
+              "user_condition": {
+                "role": "gestor"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
